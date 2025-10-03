@@ -1,0 +1,291 @@
+<!DOCTYPE html> <!-- Declaración del tipo de documento HTML5 -->
+<html lang="es"> <!-- Elemento raíz HTML con idioma español -->
+<head> <!-- Sección de metadatos del documento -->
+    <meta charset="UTF-8"> <!-- Codificación de caracteres UTF-8 para soportar acentos y caracteres especiales -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Configuración para diseño responsivo en dispositivos móviles -->
+    <title>Portafolio de Trabajos - Nuestro Proyecto</title> <!-- Título que aparece en la pestaña del navegador -->
+    <style>
+
+         * { /* Selector universal que aplica a todos los elementos */
+            margin: 0; /* Elimina márgenes por defecto de todos los elementos */
+            padding: 0; /* Elimina relleno por defecto de todos los elementos */
+            box-sizing: border-box; /* Incluye padding y border en el ancho total del elemento */
+        }
+
+        body { /* Estilos para el cuerpo del documento */
+            font-family: 'Arial', sans-serif; /* Fuente principal Arial, con respaldo sans-serif */
+            line-height: 1.6; /* Altura de línea para mejor legibilidad del texto */
+            color: #333; /* Color de texto gris oscuro */
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); /* Fondo con gradiente diagonal de azul a morado */
+            min-height: 100vh; /* Altura mínima del 100% de la ventana del navegador */
+        }
+
+        .container { /* Contenedor principal de la página */
+            max-width: 1200px; /* Ancho máximo de 1200 píxeles */
+            margin: 0 auto; /* Centra el contenedor horizontalmente */
+            padding: 20px; /* Espaciado interno de 20 píxeles en todos los lados */
+        }
+
+        header { /* Estilos para la cabecera de la página */
+            background: rgba(255, 255, 255, 0.95); /* Fondo blanco semi-transparente */
+            padding: 2rem; /* Espaciado interno de 2rem (32px) en todos los lados */
+            border-radius: 15px; /* Bordes redondeados de 15 píxeles */
+            margin-bottom: 2rem; /* Margen inferior de 2rem */
+            text-align: center; /* Centra el texto horizontalmente */
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1); /* Sombra suave para efecto de profundidad */
+        }
+
+        h1 { /* Estilos para el título principal */
+            color: #4a5568; /* Color gris azulado */
+            font-size: 2.5rem; /* Tamaño de fuente de 2.5rem (40px) */
+            margin-bottom: 1rem; /* Margen inferior de 1rem */
+        }
+
+        .integrantes { /* Contenedor de la sección de integrantes */
+            background: #f7fafc; /* Fondo gris muy claro */
+            padding: 1.5rem; /* Espaciado interno de 1.5rem */
+            border-radius: 10px; /* Bordes redondeados de 10 píxeles */
+            margin: 1rem 0; /* Margen superior e inferior de 1rem */
+        }
+
+        .integrantes h2 { /* Título de la sección integrantes */
+            color: #2d3748; /* Color gris oscuro */
+            margin-bottom: 1rem; /* Margen inferior de 1rem */
+            text-align: center; /* Centra el texto */
+        }
+
+        .lista-integrantes { /* Contenedor de la lista de nombres */
+            display: flex; /* Usa flexbox para el layout */
+            flex-wrap: wrap; /* Permite que los elementos se envuelvan en nuevas líneas */
+            justify-content: center; /* Centra los elementos horizontalmente */
+            gap: 1rem; /* Espacio de 1rem entre elementos */
+        }
+
+        .integrante { /* Estilos para cada nombre de integrante */
+            background: #667eea; /* Fondo azul */
+            color: white; /* Texto blanco */
+            padding: 0.5rem 1rem; /* Espaciado interno: 0.5rem arriba/abajo, 1rem izquierda/derecha */
+            border-radius: 25px; /* Bordes muy redondeados para forma de píldora */
+            font-weight: bold; /* Texto en negrita */
+        }
+
+        /* Agregando estilos para secciones individuales de cada persona */
+        .persona-seccion { /* Contenedor para la sección de cada persona */
+            margin-bottom: 4rem; /* Margen inferior de 4rem para separar secciones */
+            background: rgba(255, 255, 255, 0.1); /* Fondo blanco semi-transparente */
+            border-radius: 20px; /* Bordes redondeados de 20 píxeles */
+            padding: 2rem; /* Espaciado interno de 2rem */
+            backdrop-filter: blur(10px); /* Efecto de desenfoque de fondo */
+        }
+
+        .persona-titulo { /* Título con el nombre de cada persona */
+            color: white; /* Texto blanco */
+            font-size: 2rem; /* Tamaño de fuente de 2rem */
+            text-align: center; /* Centra el texto */
+            margin-bottom: 2rem; /* Margen inferior de 2rem */
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3); /* Sombra de texto para mejor legibilidad */
+            border-bottom: 3px solid rgba(255, 255, 255, 0.3); /* Línea inferior blanca semi-transparente */
+            padding-bottom: 1rem; /* Espaciado inferior de 1rem */
+        }
+
+        .trabajos-grid { /* Contenedor de la cuadrícula de trabajos */
+            display: grid; /* Usa CSS Grid para el layout */
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); /* Columnas que se ajustan automáticamente, mínimo 350px */
+            gap: 2rem; /* Espacio de 2rem entre elementos de la cuadrícula */
+            margin-top: 2rem; /* Margen superior de 2rem */
+        }
+
+        .trabajo-card { /* Estilos para cada tarjeta de trabajo */
+            background: rgba(255, 255, 255, 0.95); /* Fondo blanco semi-transparente */
+            border-radius: 15px; /* Bordes redondeados de 15 píxeles */
+            padding: 1.5rem; /* Espaciado interno de 1.5rem */
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1); /* Sombra para efecto de profundidad */
+            transition: transform 0.3s ease, box-shadow 0.3s ease; /* Transición suave para efectos hover */
+        }
+
+        .trabajo-card:hover { /* Efectos cuando se pasa el mouse sobre la tarjeta */
+            transform: translateY(-5px); /* Mueve la tarjeta 5px hacia arriba */
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15); /* Sombra más pronunciada */
+        }
+
+        .trabajo-titulo { /* Estilos para el título de cada trabajo */
+            color: #2d3748; /* Color gris oscuro */
+            font-size: 1.5rem; /* Tamaño de fuente de 1.5rem */
+            margin-bottom: 1rem; /* Margen inferior de 1rem */
+            border-bottom: 3px solid #667eea; /* Línea inferior azul de 3px */
+            padding-bottom: 0.5rem; /* Espaciado inferior de 0.5rem */
+        }
+
+        /* Agregando estilos para galería de múltiples imágenes */
+        .imagenes-galeria { /* Contenedor para múltiples imágenes */
+            display: grid; /* Usa CSS Grid para organizar las imágenes */
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); /* Columnas que se ajustan automáticamente */
+            gap: 0.5rem; /* Espacio pequeño entre imágenes */
+            margin-bottom: 1rem; /* Margen inferior de 1rem */
+        }
+
+        .trabajo-imagen { /* Estilos para las imágenes de los trabajos */
+            width: 100%; /* Ancho del 100% del contenedor */
+            height: 150px; /* Altura fija de 150 píxeles para imágenes en galería */
+            object-fit: cover; /* Recorta la imagen para mantener proporciones */
+            border-radius: 8px; /* Bordes redondeados de 8 píxeles */
+            cursor: pointer; /* Cambia el cursor a pointer para indicar que es clickeable */
+            transition: transform 0.2s ease; /* Transición suave para efecto hover */
+        }
+
+        .trabajo-imagen:hover { /* Efecto hover para las imágenes */
+            transform: scale(1.05); /* Aumenta el tamaño de la imagen al 105% */
+        }
+
+        .imagen-principal { /* Estilos para imagen principal (más grande) */
+            height: 200px; /* Altura mayor para imagen principal */
+            grid-column: span 2; /* Ocupa 2 columnas de la cuadrícula */
+        }
+
+        .trabajo-video { /* Estilos para los videos de los trabajos */
+            width: 100%; /* Ancho del 100% del contenedor */
+            height: 200px; /* Altura fija de 200 píxeles */
+            border-radius: 10px; /* Bordes redondeados de 10 píxeles */
+            margin-bottom: 1rem; /* Margen inferior de 1rem */
+        }
+
+        .trabajo-audio { /* Estilos para los elementos de audio */
+            width: 100%; /* Ancho del 100% del contenedor */
+            margin-bottom: 1rem; /* Margen inferior de 1rem */
+        }
+
+        .trabajo-descripcion { /* Estilos para la descripción de cada trabajo */
+            color: #4a5568; /* Color gris azulado */
+            line-height: 1.6; /* Altura de línea para mejor legibilidad */
+            margin-bottom: 1rem; /* Margen inferior de 1rem */
+        }
+
+        .trabajo-fecha { /* Estilos para la fecha de cada trabajo */
+            color: #718096; /* Color gris medio */
+            font-size: 0.9rem; /* Tamaño de fuente más pequeño */
+            font-style: italic; /* Texto en cursiva */
+        }
+
+        .seccion-titulo { /* Estilos para los títulos de sección */
+            color: white; /* Texto blanco */
+            font-size: 2rem; /* Tamaño de fuente de 2rem */
+            text-align: center; /* Centra el texto */
+            margin: 3rem 0 2rem 0; /* Margen: 3rem arriba, 0 izq/der, 2rem abajo */
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3); /* Sombra de texto para mejor legibilidad */
+        }
+
+        @media (max-width: 768px) { /* Estilos para pantallas menores a 768px (móviles) */
+            .container { /* Ajustes del contenedor en móviles */
+                padding: 10px; /* Reduce el espaciado interno a 10px */
+            }
+            
+            h1 { /* Ajustes del título principal en móviles */
+                font-size: 2rem; /* Reduce el tamaño de fuente a 2rem */
+            }
+            
+            .trabajos-grid { /* Ajustes de la cuadrícula en móviles */
+                grid-template-columns: 1fr; /* Una sola columna */
+            }
+            
+            .lista-integrantes { /* Ajustes de la lista de integrantes en móviles */
+                flex-direction: column; /* Apila los elementos verticalmente */
+                align-items: center; /* Centra los elementos */
+            }
+
+            /* Ajustes para móviles en galerías de imágenes */
+            .imagenes-galeria { /* Ajustes de galería en móviles */
+                grid-template-columns: repeat(2, 1fr); /* Solo 2 columnas en móviles */
+            }
+
+            .imagen-principal { /* Ajustes de imagen principal en móviles */
+                grid-column: span 2; /* Mantiene el span de 2 columnas */
+            }
+        }
+    </style>
+</head> <!-- Fin de la sección head -->
+<body> <!-- Inicio del cuerpo del documento -->
+    <div class="container"> <!-- Contenedor principal de la página -->
+        <header> <!-- Cabecera de la página -->
+            <h1>Portafolio de Trabajos</h1> <!-- Título principal con emoji -->
+            <p>Colección de nuestras actividades realizadas durante el parcial</p> <!-- Subtítulo descriptivo -->
+            
+            <div class="integrantes"> <!-- Sección de integrantes del equipo -->
+                <h2> Integrantes del Equipo</h2> <!-- Título de la sección con emoji -->
+                <div class="lista-integrantes"> <!-- Contenedor de la lista de nombres -->
+                    <!-- Cambiando a 5 integrantes como solicitó el usuario -->
+                    <span class="integrante">Adriana Hernandez Lopez</span> <!-- Nombre del primer integrante -->
+                    <span class="integrante">Edwin Eduardo De Niz Perez</span> <!-- Nombre del segundo integrante -->
+                    <span class="integrante">Angela Guerrero Herrera </span> <!-- Nombre del tercer integrante -->
+                    <span class="integrante">Carlos Isaac Acosta Torres</span> <!-- Nombre del cuarto integrante -->
+                    <span class="integrante">Belinda Hernandez Perez</span> <!-- Nombre del quinto integrante -->
+                
+                </div> <!-- Fin del contenedor de nombres -->
+            </div> <!-- Fin de la sección integrantes -->
+        </header> <!-- Fin de la cabecera -->
+
+        <!-- Agregando secciones individuales para cada persona -->
+        
+        <div class="persona-seccion"> <!-- Contenedor de la sección de María -->
+            <h2 class="persona-titulo"> Papelote </h2> 
+            
+            <div class="trabajos-grid"> <!-- Cuadrícula de trabajos de María -->
+                <div class="trabajo-card"> 
+                    <h3 class="trabajo-titulo">El cuarteto y belinda</h3> <!-- Título del trabajo -->
+                    <div class="imagenes-galeria"> <!-- Galería de imágenes del experimento -->
+                        <img src="grupo.jpg" 
+                             alt="imagen grupal" class="trabajo-imagen imagen-principal"> <!-- Imagen principal más grande -->
+                        
+                        <img src="rf.jpg" 
+                             alt="resultado final" class="trabajo-imagen"> <!-- Tercera imagen -->
+                    </div> <!-- Fin de la galería de imágenes -->
+                    <p class="trabajo-descripcion"> <!-- Descripción del trabajo -->
+                        En grupo de 5 personas tuvimos la tarea de realizar un papelote en el que creariamos una cancion, el nombre del equipo, nuestros sentimientos, como nos veiamos saliendo del cetis y una imagen grupal 
+                    </p> <!-- Fin de la descripción -->
+                    <p class="trabajo-fecha"> Fecha: 5 de septiembre, 2025</p> <!-- Fecha del trabajo -->
+                </div> <!-- Fin de la primera tarjeta -->
+
+                <div class="trabajo-card"> <!-- Segunda tarjeta de trabajo de María -->
+                    <h3 class="trabajo-titulo">Nuestra cancion</h3> <!-- Título del trabajo -->
+                    
+                    <p class="trabajo-descripcion"> <!-- Descripción del trabajo -->
+                        Ya que no es posible descargar la cancion, dejaremos el enlace como evidencia 
+                    </p> <!-- Fin de la descripción -->
+                    <a href="https://suno.com/s/7vbATKHq7wEHR7ey">
+  da click para escuchar nuestra cancion
+</a>
+                    <p class="trabajo-fecha"> Fecha: 5 de septiembre, 2025</p> <!-- Fecha del trabajo -->
+                </div> 
+            </div> 
+        </div> 
+
+       
+        
+        
+       
+                    
+                    
+                    </p> <!-- Fin de la descripción -->
+                    <p class="trabajo-fecha"> Fecha:6 de septiembre, 2025</p> <!-- Fecha del trabajo -->
+                </div> <!-- Fin de la primera tarjeta -->
+            </div> 
+        </div> 
+        <div class="persona-seccion"> 
+            <h2 class="persona-titulo">Ley de hooke</h2> 
+            
+            <div class="trabajos-grid"> 
+                <div class="trabajo-card">
+                    <h3 class="trabajo-titulo">Video del sube y baja</h3> <!-- Título del trabajo -->
+                    <video class="trabajo-video" controls> <!-- Video del cortometraje -->
+                        <source src="video.mp4" type="video/mp4"> <!-- Fuente del video -->
+                        Tu navegador no soporta el elemento de video. <!-- Mensaje de respaldo -->
+                    </video> <!-- Fin del elemento de video -->
+                  
+                    <p class="trabajo-descripcion"> <!-- Descripción del trabajo -->
+                     Tanto el borrador como el triángulo que sostiene el sube y baja funcionan como un eje, cuya función principal es soportar el peso. La regla, al igual que el tubo de metal, sirve para colocar objetos pesados en cada extremo con el objetivo de encontrar un punto de equilibrio. Como podemos observar en la imagen, hay dos personas en cada extremo del tubo de metal, y la barra está apoyada en el centro sobre un tubo que actúa como punto de estabilización. Cuando se colocan dos pesos, ya sean iguales o diferentes, el tubo de metal se inclina hacia el lado con mayor peso. Si los pesos son iguales, el tubo de metal queda perfectamente balanceado. En esta actividad replicamos la misma situación del sube y baja, pero utilizando una regla. En esta ocasión, el punto de apoyo fue un borrador, y en cada extremo de la regla colocamos monedas de diferentes denominaciones hasta lograr que la regla se equilibrara correctamente. Una vez balanceada la regla, probamos diferentes maneras de mantener el equilibrio. Por ejemplo, colocamos las monedas a distintas distancias del punto de apoyo y observamos que también es posible balancear la regla aunque los pesos de los extremos sean diferentes o estén distribuidos a distintas distancias, como se aprecia en la imagen. Conclusión: cualquier objeto puede ser balanceado, siempre y cuando se encuentre la distancia correcta respecto al punto de apoyo para lograr el equilibrio. Referencia: video que muestra cómo se logra balancear la regla con pesos diferentes en cada extremo.
+                    </p> <!-- Fin de la descripción -->
+                    <p class="trabajo-fecha">Fecha: 11 de septiembre, 2025</p> <!-- Fecha del trabajo -->
+                </div> <!-- Fin de la primera tarjeta -->
+            </div> 
+        </div> 
+
+      
